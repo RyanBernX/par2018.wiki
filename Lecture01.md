@@ -90,8 +90,30 @@ touch afile
 echo "i am another file" >> afile
 cat linkh links
 ```
-
-
+目录不能创建硬链接：你创建一个目录的硬连接之后，操作系统需要把这个目录下所有的文件都要做一次硬连接，这样操作系统在访问这个链接的时候要不断去遍历，大大增加复杂度，而且很容易进入死循环。
+```
+mkdir folder 
+cp quote.txt folder
+ln -s folder alink 
+ln -s ./folder blink 
+ln -s ~/test/folder clink 
+mkdir infolder
+ln -s infolder dlink 
+cp -r *link infolder/
+cd infolder
+ls -l
+mkdir folder 
+ls -l
+```
+现在 alink 和 blink 都是指向 infolder/folder 的
+```
+ln -s . thislink 
+ln -s .. uplink
+cd thislink
+cd uplink
+cd dlink
+cd uplink/dlink # ...
+```
 
 ## 权限
 ### 用户组

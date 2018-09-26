@@ -109,11 +109,29 @@ chown -R
 - S 修改时直接写入磁盘，而不是写在缓冲区中。
 
 # 特殊设备
-stdin：标准输入0，使用 < 或 <<
-stdout：标准输出1，使用 > 或 >>
-stderr：标准错误输出2，使用 2> 或 2>>
+stdin：标准输入0，使用 `<` 或 `<<` 或 `<<<`。
+stdout：标准输出1，使用 `>` 或 `>>`。
+stderr：标准错误输出2，使用 `2>` 或 `2>>`。
 默认情况下，基本输入输出文件通常对应于用户的终端：标准输入就是键盘，
 而标准输出和标准错误则是屏幕或窗口。在shell 命令行上可以用字符`>`、`<` 和 `&` 对基本输入输出进行重新定向.
+- `<` 输入重定向
+```
+wc -l quote.txt
+wc -l < quote.txt
+tr "a" "A" < quote.txt
+tr a-z A-Z < quote.txt > quate.txt
+```
+- `<<` 输入重定向并指定分隔符
+```
+cat << EOF
+Working dir "$PWD" `pwd`
+EOF
+```
+- `<<<` 输入重定向，用于字符串
+```
+tr a-z A-Z <<< "one two three"
+```
+- 输出重定向
 ```
 tr "a" "A" < quote.txt
 tr "a" "A" < quote.txt > quate.txt
@@ -140,8 +158,7 @@ cat 文件 > /dev/full
 random：存储着系统当前运行的环境的实时数据。它可以看作是系统某个时候唯一值数据，因此可以用作随机数元数据。我们可以通过文件读取方式，读得里面数据;
 urandom：这个设备数据与random里面一样。只是，它是非阻塞的随机数发生器，读取操作不会产生阻塞;
 ```
-cat /dev/urandom/ | head -c 10
-                               | cksum
+cat /dev/urandom | head -c 10 | cksum
 
-echo "$(cat /dev/urandom/ | head -c 10 | cksum | a
+echo "$(cat /dev/urandom | head -c 10 | cksum | awk -F '''{print $1}') % 1000" | bc
 ```

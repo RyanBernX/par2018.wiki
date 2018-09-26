@@ -57,17 +57,39 @@ Linux 系统的根目录下通常有下面一些子目录：
 - `p`表示管道
 
 ## 链接
-Linux链接分两种，一种被称为硬链接（Hard Link），另一种被称为符号链接（Symbolic Link）。默认情况下，`ln`命令产生硬链接。
-### 硬链接：在你选定的位置上生成一个和源文件大小相同的文件
+Linux链接分两种，一种被称为硬链接（Hard Link），另一种被称为符号链接（Symbolic Link），即软链接。
+
+默认情况下，`ln 对象 链接名`命令产生硬链接。`ln -s 对象 链接名`命令产生软链接。
+
+### 硬链接
+在你选定的位置上生成一个和源文件大小相同的文件
 - 硬链接以文件副本的形式存在。但不占用实际空间
 - 不允许给目录创建硬链接
 - 硬链接只有在同一个文件系统中才能创建
-### 符号链接：在你选定的位置上生成一个文件的镜像，不会占用磁盘空间
+### 符号链接
+在你选定的位置上生成一个文件的镜像，不会占用磁盘空间
 - 以路径的形式存在。类似于Windows操作系统中的快捷方式
 - 可以 跨文件系统
 - 可以对一个不存在的文件名进行链接
 - 可以对目录进行链接
 
+硬链接文件与原文件的inode节点相同，软链接仅仅是一个链接
+```
+touch afile
+ln afile linkh
+ln -s afile links
+ls -l -i
+
+echo "i am a file" >> afile
+cat afile linkh links
+rm afile
+cat linkh links
+ls
+
+touch afile
+echo "i am another file" >> afile
+cat linkh links
+```
 
 
 

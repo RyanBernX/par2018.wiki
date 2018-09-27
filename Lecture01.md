@@ -115,6 +115,9 @@ cd thislink
 cd uplink
 cd dlink
 cd uplink/dlink # ...
+pwd
+pwd -P
+cd -P .
 ```
 
 ## 用户

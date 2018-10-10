@@ -1,9 +1,3 @@
-# Lecture 02
-
-A brief introduction to Linux Programming: vim+gcc+ld+gdb
-
----
-
 ## 使用 Vim 编辑程序
 
 [Vim](https://www.vim.org/) 是一个类似于 Vi 的著名的功能强大、高度可定制的文本编辑器，在 Vi 的基础上改进和增加了很多特性。

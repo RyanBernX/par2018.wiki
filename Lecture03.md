@@ -34,29 +34,29 @@
             3. key 某种关键值；
         3. 命名要简洁，具体操作可以留给文档说明；
         4. 常用词组：（不讲）
-```
-add / remove
-begin / end 
-create / destroy
-insert /delete 
-first / last 
-get / release
-increment /decrement 
-put / get
-add / delete
-lock / unlock 
-open / close
-min / max
-old / new 
-start / stop
-next /previous 
-source / target 
-show / hide
-send /receive 
-source / destination
-cut / paste
-up / down
-```
+            ```
+            add / remove
+            begin / end 
+            create / destroy
+            insert /delete 
+            first / last 
+            get / release
+            increment /decrement 
+            put / get
+            add / delete
+            lock / unlock 
+            open / close
+            min / max
+            old / new 
+            start / stop
+            next /previous 
+            source / target 
+            show / hide
+            send /receive 
+            source / destination
+            cut / paste
+            up / down
+            ```
     2. 变量命名
         1. 所有字符使用小写；
         1. 含义多的用下划线 _ 辅助分隔单词；
@@ -72,30 +72,30 @@ up / down
 5. 花括号 `{}`
     1. 当 `{}` 包裹的范围超过了一个屏幕时，可以适当使用注释来指明作用范围。
     1. 花括号使用风格统一：
-```
-/*Style 1*/
-for (int temp = 0; temp < complex_int; ++temp)
-{
-k = temp;
-x = k + complex_int;
-}
-/*Style 2*/
-for (int temp = 0; temp < complex_int; ++temp){
-    k = temp;
-    x = k + complex_int;
-}
-```
-例子：
-```
-while (1){
-if (tmp == NULL){
-break;
-}
-else if (fanny == 1){
-    ... 大概超过了一个屏幕的代码
-} /*else if fanny*/
-}/*end while*/
-```
+        ```
+        /*Style 1*/
+        for (int temp = 0; temp < complex_int; ++temp)
+        {
+        k = temp;
+        x = k + complex_int;
+        }
+        /*Style 2*/
+        for (int temp = 0; temp < complex_int; ++temp){
+            k = temp;
+            x = k + complex_int;
+        }
+        ```
+       例子：
+        ```
+        while (1){
+        if (tmp == NULL){
+        break;
+        }
+        else if (fanny == 1){
+            ... 大概超过了一个屏幕的代码
+        } /*else if fanny*/
+        }/*end while*/
+        ```
 6. 空行与空格
     1. 空行起着分隔程序段落的作用。空行得体将使程序的布局更加清晰。空行不会浪费内存，虽然打印含有空行的程序会多消耗一些纸张，但是值得。
         1. 定义变量后要空行。尽可能在定义变量的同时初始化该变量，即遵循就近原则。如果变量的引用和定义相隔比较远，那么变量的初始化就很容易被忘记。若引用了未被初始化的变量，就会导致程序出错。
@@ -103,11 +103,11 @@ else if (fanny == 1){
         1. 两个相对独立的程序块、变量说明之后必须要加空行。比如上面几行代码完成的是一个功能，下面几行代码完成的是另一个功能，那么它们中间就要加空行。这样看起来更清晰。 
     1. 等号两边使用空格 `int a = 100`;
     1. 多个变量的声明定义，或者函数定义，函数使用时，空格分开变量：
-```
-int i, j, k, x;
-printf("a int = %d is k = %d x = %d\n", complex_int, k, x);
-void present(int arg_1, double arg_2);
-```
+        ```
+        int i, j, k, x;
+        printf("a int = %d is k = %d x = %d\n", complex_int, k, x);
+        void present(int arg_1, double arg_2);
+        ```
     1. 关键字之后要留空格。像 `const`、`case` 等关键字之后至少要留一个空格，否则无法辨析关键字。像 `if`、`for`、`while` 等关键字之后应留一个空格再跟左括号 `(`，以突出关键字。
     1. 函数名之后不要留空格，应紧跟左括号(，以与关键字区别。
     1. `(`向后紧跟。而 `)` `,` `;` 这三个向前紧跟。紧跟处不留空格。
@@ -133,9 +133,9 @@ void present(int arg_1, double arg_2);
 C 语言中一行注释一般采用 `// comment`，多行注释必须采用 `/* comment */`。注释通常用于重要的代码行或段落提示。在一般情况下，源程序有效注释量必须在 20% 以上。虽然注释有助于理解代码，但注意不可过多地使用注释。
     1. 注释是对代码的“提示”，而不是文档。程序中的注释不可喧宾夺主，注释太多会让人眼花缭乱。
     1. 如果代码本来就是清楚的，则不必加注释。例如： 
-```
-i++;  //i加1
-```
+        ```
+        i++;  //i加1
+        ```
      这个就是多余的注释。注释要解释代码的目的、功能和采用的方法，提供代码以外的信息，帮助读者理解代码，防止没必要的重复注释信息。
     1. 边写代码边注释，修改代码的同时要修改相应的注释，以保证注释与代码的一致性，不再有用的注释要删除。
     1. 当代码比较长，特别是有多重嵌套的时候，应当在段落的结束处加注释，这样便于阅读。
@@ -153,10 +153,10 @@ i++;  //i加1
     1. 不要比较两个浮点数是否相等或不等，也不要将浮点数用于离散的计数（本应该用 `int` 的场合）
     1. 对于有含义的数字（如某些数组的大小）不要使用纯数字，如：`int a[100]`。
 这样再读源代码不知道它的意思，要用 `#define` 给它一个名字。如
-```
+        ```
 #define SIZE 100
-int a[SIZE]
-```
+        int a[SIZE]
+        ```
 
 # 调试器的进阶使用
 ## 条件断点
@@ -230,13 +230,13 @@ p *$foo2
 
 - 程序因为内存泄漏等原因骤停时，报错core dump，core文件记录这一刻内存等的状态，通过查看可以了解内存错误的位置等重要信息
 - 启用 core 文件记录
-```
-ulimit -c unlimited
-```
+    ```
+    ulimit -c unlimited
+    ```
 - 进入 core 文件
-```
-gdb test_for_core core.XXXX
-```
+    ```
+    gdb test_for_core core.XXXX
+    ```
 - 在里面不能 r , s , n ，但是可以进行 p , bt ,where,list 等单纯查看类的操作。也可查看当时内存中的变量。
 
 # make
@@ -258,19 +258,19 @@ gdb test_for_core core.XXXX
 - 依赖列表太长可以用 `\` 换行，但是 `\` 后面不能有空格
 - 可以使用通配符 `*` `?` ...
 - order-only 依赖：
-```
-a : b | c
-	....
-```
+    ```
+    a : b | c
+        ....
+    ```
   在a不存在时，b,c参与规则执行；在a存在需要重建时,只有b参与规则执行，c被忽略；
 如果一个依赖在 `|` 两边出现，就当作常规依赖处理。
 ## 描述规则
 - 实际是在 shell 中运行，可以使用通配符如：`-rm *.o`
 -  隐含规则  
 对于 `xxx.o` 这类目标，在没有规则时会自动调用默认隐含规则 
-```
-cc -c -o xxx.o xxx.c
-```
+    ```
+    cc -c -o xxx.o xxx.c
+    ```
 因此对于目标文件为 `xxx.o` 依赖为 `xxx.c` 的目标可以省略规则的命令行，留下依赖的头文件等特定的依赖
 ## 定义变量
 ```
@@ -306,15 +306,16 @@ make 程序只会在工作目录下寻找 makefile 和 Makefile 这两个文件�
 当前目录下不存在以 GNUmakefile、makefile、Makefile 命名的任何文件时，
 - 当前目录下存在一个源文件 `foo.c` 的，我们可以使用 `make foo.o` 来使用 make
 的隐含规则自动生成 `foo.o`。当执行 `make foo.o` 时，实际执行命令为：
-```
-cc -c -o foo.o foo.c
-```
+    ```
+    cc -c -o foo.o foo.c
+    ```
 - 如果当前目录下没有 `foo.c` 文件时，即 `make` 对 `.o` 文件目标的隐含规则中依赖文件不存在。
 如果使用命令 `make foo.o` 时，将回到如下提示：  
-```
-make : *** No rule to make target 'foo.o'. Stop.
-```
+    ```
+    make : *** No rule to make target 'foo.o'. Stop.
+    ```
 - 如果直接使用命令 make 时，提示信息如下：
-```
-make : *** No targets specified and no makefile found. Stop.
-```
+    ```
+    make : *** No targets specified and no makefile found. Stop.
+    ```
+

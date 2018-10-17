@@ -154,7 +154,7 @@ C 语言中一行注释一般采用 `// comment`，多行注释必须采用 `/* 
     1. 对于有含义的数字（如某些数组的大小）不要使用纯数字，如：`int a[100]`。
 这样再读源代码不知道它的意思，要用 `#define` 给它一个名字。如
         ```
-#define SIZE 100
+        #define SIZE 100
         int a[SIZE]
         ```
 
@@ -302,7 +302,7 @@ make 程序只会在工作目录下寻找 makefile 和 Makefile 这两个文件�
 多个 makefile 文件将会被按照指定的顺序进行链接并被 make 解析执行。当通过 `-f`
 或者 `--file` 指定 make 读取 makefile 的文件时， make 就不再自动查找这三个标准命名的 makefile 文件。
 
-### ### ### ### ### ### ### ### ### 注释：通过命令指定目标使用 make 的隐含规则：
+### 注释：通过命令指定目标使用 make 的隐含规则：
 当前目录下不存在以 GNUmakefile、makefile、Makefile 命名的任何文件时，
 - 当前目录下存在一个源文件 `foo.c` 的，我们可以使用 `make foo.o` 来使用 make
 的隐含规则自动生成 `foo.o`。当执行 `make foo.o` 时，实际执行命令为：

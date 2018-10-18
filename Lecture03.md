@@ -180,7 +180,7 @@ end
 ```
 break func if i > 1
 commands
-printf “i is %dn”,x
+printf "i is %d\n",i
 continue
 end
 ```

@@ -161,7 +161,7 @@ gcc -o easymesh easymesh.c -lm
 ![mesh](mesh.png)
 
 ## opendx
-opendx 是 Open Data eXeplorer 的缩写，由 IBM 开发。最新的版本是 4.4.4，不过
+opendx 是 **Open** **D**ata e**X**plorer 的缩写，由 IBM 开发。最新的版本是 4.4.4，不过
 距今已经长达 12 年之久。
 
 使用 ubuntu 的包管理器可安装 opendx。

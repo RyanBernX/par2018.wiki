@@ -3,6 +3,7 @@
 - [Lecture 02](https://github.com/RyanBernX/par2018/wiki/Lecture02)：vim + gcc + ld + gdb 用法初步。
 - [Lecture 03](https://github.com/RyanBernX/par2018/wiki/Lecture03)：代码规范 + gdb 进阶用法 + makefile。
 - [Lecture 04](https://github.com/RyanBernX/par2018/wiki/Lecture04)：git 版本控制 + doxygen 文档生成
+- [Lecture 05](https://github.com/RyanBernX/par2018/wiki/Lecture05)：源码安装 mpich + 有限元小程序
 
 ## 课程作业
 - [作业一](https://github.com/RyanBernX/par2018/wiki/作业一)

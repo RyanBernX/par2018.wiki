@@ -10,11 +10,11 @@
 但由于其延迟较高，使用体验不好，因此还是推荐各位用户在命令行模式下操作。
 - 多用户同时在线，用户之间会相互影响，会共享部分的计算资源。用户之间也可以
 相互通信。例
-```
-write user pts/0
-hello, nice to meet you!
-^D
-```
+  ```
+  write user pts/0
+  hello, nice to meet you!
+  ^D
+  ```
 - 严格的权限管理，普通用户**无法使用 sudo 进行权限提升**，因此不能执行只有管理员
 才能执行的操作，例如挂载，安装驱动，使用包管理器安装软件等。但并不意味着用户
 无法安装自己需要的软件。
@@ -62,12 +62,12 @@ ssh username@address
 1. 新建 `.ssh/config` 文件
 2. 建立如下的配置
    ```
-   Host pkustu
-       HostName ip_of_pkustu
+   Host pkuteach
+       HostName ip_of_pkuteach
        User     username
    ```
 3. 更改文件权限 `chmod 600 .ssh/config`
-4. 下次登录即可输入 `ssh pkustu` 即可
+4. 下次登录即可输入 `ssh pkuteach` 即可
 
 ### 配置 SSH Key 方式登录
 此内容可选。SSH Key 是除用户名密码的另一种验证方式。它实际是一种非对称密钥体质。
@@ -77,18 +77,18 @@ ssh username@address
 行为，因为使用 SSH Key 的原因不只是免除密码登录！）
 
 1. 生成 SSH Key Pair（如果以前生成过就无需再次生成）
-```
-ssh-keygen -t ed25519
-```
+   ```
+   ssh-keygen -t ed25519
+   ```
 2. 按三下回车，确认保存位置，暂不设置密码。
 3. 将公钥 `.ssh/id_ed25519.pub` 上传的服务器上。
 4. 登录服务器，将 `id_ed25519.pub` 添加到授权的列表中。
-```
-mkdir -p .ssh
-chmod 700 .ssh
-cat id_ed25519.pub >> .ssh/authorized_keys
-chmod 600 .ssh/authorized_keys
-```
+   ```
+   mkdir -p .ssh
+   chmod 700 .ssh
+   cat id_ed25519.pub >> .ssh/authorized_keys
+   chmod 600 .ssh/authorized_keys
+   ```
 5. 重新登录已经不需要密码。
 
 ## Windows
@@ -125,14 +125,72 @@ chmod 600 .ssh/authorized_keys
 ![partition](entities.gif)
 
 什么是分区？为什么要指定？
-不同的节点的特性和硬件属性不同，设置分区可以帮助用户更好确定节点的特点，进而    
-选择最适合自己的节点进行运算。此外，如果集群中部分机器是私有的，那么设置分区    
-可以使得只有部分用户能在这个分区提交 Job。总的来说，分区(Partition)可看做       
+不同的节点的特性和硬件属性不同，设置分区可以帮助用户更好确定节点的特点，进而
+选择最适合自己的节点进行运算。此外，如果集群中部分机器是私有的，那么设置分区
+可以使得只有部分用户能在这个分区提交 Job。总的来说，分区(Partition)可看做
 一系列节点的集合。
 
 分区的节点可重叠。
 ## 示例：SLURM 脚本和 MPI 程序
-课堂演示。
+用户通过编写 SLURM 脚本来和调度系统进行交互。脚本中需要指明所需要的资源和
+运行的命令。一个简单的 SLURM 脚本例子为：
+```
+#!/bin/bash
+#SBATCH -J MPI_test
+#SBATCH -p compute
+#SBATCH -t 5:00
+#SBATCH -N 2
+#SBATCH --ntasks-per-node=1
+#SBATCH -c 2
+#SBATCH -o MPI_test.log
+
+
+module add mpi/mpich/3.2.1
+
+export OMP_NUM_THREADS=2
+mpiexec -n 2 ./test
+mpiexec -n 2 ./send
+
+```
+
+其中各个参数含义为：
+- `-J` 任务名。
+- `-p` 提交的分区。在这里教学一号没有指定默认分区所以必须填写。
+- `-t` 运行最大时间。超过这个时间程序将被强行终止。
+- `-N` 申请节点个数。
+- `--ntasks-per-node` 每个节点运行的进程个数。
+- `-c` 每个进程占用的 CPU 核心数，同功能选项为 `--cpus-per-task`。
+- `-o` 标准输出和标准错误的重定向。由于任务交给计算节点完成，屏幕上的输出是
+看不见的，因此可以用这个选项来保存输出。注意：不能保存非屏幕上的输出，例如
+程序运行过程中的变量。这些输出需要手动存储。
+
+注意：`-N`,`--ntasks-per-node`, `-c` 这三个选项可以计算出当前任务占用的总
+核心数。这里为 2x1x2=4 cores。
+
+用户使用 `src/cluster/` 下的源码可完成测试。通过
+```
+module add mpi/mpich/3.2.1
+```
+可以添加 mpich 环境。默认情况下这个环境没有被载入，无法直接使用 mpicc 等命令。
+
+添加完毕后直接用 `make` 可以编译测试程序。在运行的时候载入的 MPI 模块需要和
+编译时保持一致。编译时用的 mpich，运行时就不要载入 openmpi。
+
+### 提交任务
+使用 `sbatch run.slurm` 可将任务提交到 SLURM 调度系统。提交成功后会出现
+`Submitted Job xxx` 的字样。如果提交失败需要检查 `run.slurm` 是否有错误。
+
+### 常用命令
+- `sinfo` 查看目前所有节点分区情况。其中 STATE 标为 `alloc` 表示已经没有剩余
+资源；标为 `idle` 的表示空闲；标为 `mix` 的表示有人在占用但是有剩余资源；
+标为 `down` 表示节点无响应（可能是故障）。
+- `sbatch` 提交任务。后面跟着 SLURM 脚本作为参数。如果没有参数则直接从标准
+输入读参数。
+- `squeue` 检查队列情况。只能列出正在排队或正在运行的程序。可以看到作业的拥有者，
+运行状态，运行时间，占用节点数。处于运行状态的程序可查看所在计算节点，处于排队
+的程序可查看没被运行的原因。
+- `scancel` 取消作业。用法 `scancel JOBID` 或 `scancel -u USERNAME`，可取消
+某特定 ID 的作业或某个用户的全部作业。当然，非管理员不能取消别人的作业。
 
 # 软件环境
 
@@ -237,3 +295,31 @@ module add <module name>
 包管理器的维护目录一般是 `/usr`，这是系统全局的静态目录，用户不具有写入权限，
 因此无法使用包管理器进行安装。多数包管理器**不支持**更改安装位置（如 `yum`）。
 
+### 上传
+将下载的软件包上传到集群上。
+```
+scp htop-2.2.0.tar.gz pkuteach:
+```
+
+之后登录集群，创建新的目录 `src` 并解压缩。
+```
+mkdir src
+cd src
+tar -xzf ../htop-2.2.0.tar.gz
+```
+
+### 编译
+进入源码目录进行编译
+```
+cd htop-2.2.0
+./configure --prefix=$HOME
+make 
+make install
+```
+这里使用 `--prefix` 参数来重写安装位置，因为普通用户对默认安装位置没有写权限，
+所以在这里把安装位置改成了 `$HOME`，即家目录。
+
+### 测试
+安装完成后，用命令 `htop` 即可打开软件。这是因为在 RedHat 系统中，`$HOME/bin`
+在默认情况下正好处于 `PATH` 变量中。因此无需动用任何其他配置。在其他的发行版，
+需要把 `$HOME/bin` 添加到 `PATH` 环境变量中。

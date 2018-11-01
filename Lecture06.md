@@ -95,15 +95,145 @@ chmod 600 .ssh/authorized_keys
 推荐使用 MobaXterm 进行登录。在这里不讲。
 
 # 调度系统
+## 为什么要用调度系统？
+为什么要用调度系统，上来就开始算不好吗？**不好**。作业调度系统的使用可以极大
+减小用户程序之间的冲突，同时可追踪用户程序的运行情况。不过在某些执行效率方面
+会略有降低。
+- 在用户程序**互不影响**的条件下让各个程序按照指定的规则运行，注重资源的公平
+与合理的分配。
+- 用户需要做的是提交任务，告诉系统该做什么，需要多少资源，运行多长时间即可。不需要
+实时盯着屏幕看，非常适合**批处理(batch)或离线(offline)**任务。
+- 实现任务和资源绑定，有利于资源的规范使用，也可以减少用户查询空余资源的痛苦。
+- 可记录用户消耗的资源数，有利于**用户审计**。所有大型计算集群有一套计费标准，
+如果资源数量申请不合理，论文没写出来，经费却很快花光了！在收费集群上各位用户
+一定要注意自己申请的资源大小，每一个 core 每一分钟都是需要花钱的。当然，在免费
+的小集群上，这并不意味着用户可以为所欲为。
+
 ## SLURM 结构
 ![arch](arch.gif)
+
+- `slurmctld` 为主要的控制进程，负责处理提交的任务，任务的调度，任务控制等。
+只需要安装在控制节点上（例如管理节点），在某些系统里还会有备用的 SLURM 控制节点。
+- `slurmdbd` 主要负责用户审计，例如账号的管理，qos 的管理等。可能需要与数据库
+进行交互(mysql, mariadb)。只需要安装在控制节点上。如果不需要审计功能可以不安装
+这个模块。
+- `slurmd` 计算节点控制进程，每个计算节点至少会安装一个。需要和其他节点的 slurmd
+以及控制进程 slurmctld 进行通讯。主要功能是接收 slurmctld 分发的任务，创建
+资源池并执行任务。
+
 ## SLURM 分区
 ![partition](entities.gif)
+
+什么是分区？为什么要指定？
+不同的节点的特性和硬件属性不同，设置分区可以帮助用户更好确定节点的特点，进而    
+选择最适合自己的节点进行运算。此外，如果集群中部分机器是私有的，那么设置分区    
+可以使得只有部分用户能在这个分区提交 Job。总的来说，分区(Partition)可看做       
+一系列节点的集合。
+
+?>分区的节点可重叠。
 ## 示例：SLURM 脚本和 MPI 程序
+课堂演示。
 
 # 软件环境
-使用 Environment Modules 来切换目前的软件环境。
+
+## 使用 Environment Modules
+多用户系统必然遇到的问题：用户A希望用 python=python2.7,cuda/8.0，
+用户B希望用 python=python3,cuda/9.0，但这两者显然是冲突的，怎么解决？
+
+为了满足同学们计算任务的需求，服务器中安装了各种版本的软件。
+大家可在同一软件的不同版本之间切换，也可以在同一功能的不同软件之间切换，
+以此来选择最合适的编程环境和运行环境。使用系统命令 module 可以快速地达到这一效果。
+
+?> Environment Modules 这一工具的本质实际上是帮助你设置好某个软件运行所需要的
+环境变量，它会智能地对 `PATH` `LD_LIBRARY_PATH` 等变量做出变更。
+
+## 基本用法
+在你使用某个软件之前，你必须通过 module 命令来配置此软件的运行环境，否则将无法使用此软件或者使用一个错误的版本。
+
+例如，在没有载入任何 module 的情况下，输入 python 来尝试打开 python
+```
+user@login01 ~$ which python # which <COMMAND>: 查看 <COMMAND> 的完整路径
+/usr/bin/python
+user@login01 ~$ python
+Python 2.7.5 (default, Aug  4 2017, 00:39:18)
+[GCC 4.8.5 20150623 (Red Hat 4.8.5-16)] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+```
+注意到此时 python 命令代表系统内置的 python，而系统内置的 python 并未安装大部分科学计算库。
+
+此时我们用 module 命令载入 anaconda
+```
+user@login01 ~$ module add anaconda/3.5.1
+[user@login01 ~]$ which python
+/nfs-share/software/tools/anaconda/3.5.1/bin/python
+[user@login01 ~]$ python
+Python 3.6.4 |Anaconda, Inc.| (default, Jan 16 2018, 18:10:19) 
+[GCC 7.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+```
+此时使用的是集群各节点共享的 anaconda/3.5.1 中的 python，module 添加成功。
+
+```
+user@login01 ~$ module list             # 查看当前所载入的所有 module
+user@login01 ~$ module avail            # 查看所有可用 module
+user@login01 ~$ module rm <module name> # 卸载某个已载入的 module
+user@login01 ~$ module purge            # 卸载全部已加载 module
+```
+
+## 结合 SLURM 脚本
+module 命令仅作用在当前节点上，如果使用 SLURM 脚本提交任务，应当在脚本中添加
+程序所需要的 module，确保程序可以正常运行。
+```
+#!/bin/bash
+#SBATCH -J test
+#SBATCH -p compute
+#SBATCH -t 5:00
+
+module add anaconda/3.5.1
+module add matlab/2018a
+module add mpi/mpich/3.2.1
+
+# do your computation jobs...
+```
+一个 SLURM 的特性是它会**保留提交任务时添加的 module**，即执行 sbatch 提交脚本
+时它会自动复制当前环境中的 module。
+```
+[user@login01 ~]$ module add anaconda/3.5.1 matlab/2018a mpi/mpich/3.2.1
+[user@login01 ~]$ sbatch
+#!/bin/bash
+#SBATCH -o out
+#SBATCH -p compute
+#SBATCH -N 1
+
+module list^D
+Submitted batch job 15109
+[user@login01 ~]$ cat out 
+Currently Loaded Modulefiles:
+ 1) anaconda/3.5.1   2) mpi/mpich/3.2.1   3) matlab/2018a
+```
+
+## 定制默认 module
+当你登录系统时，系统默认不载入任何 module。当
+需要载入更多的 module 时，那么请直接在个人 HOME 目录下的 `.bash_profile` 或
+`.bashrc` 文件的最后添加
+```
+module add <module name>
+```
+即可。每个 module 的添加单独占一行。这样每次你登录系统之后系统就会自动加载你指定的 module。
+
+?>更改 `.bash_profile` 文件的同时，在你运行 SLURM 任务时也会自动载入这些 module，
+因此无需在 SLURM 脚本中再次添加 module 命令！
 
 ## 自行安装软件
 示例软件：htop，[下载地址](http://hisham.hm/htop/releases/2.2.0/htop-2.2.0.tar.gz)
+
+在集群上是可以自行安装多数软件的，只要这类软件本质上不需要动用管理员权限就可以
+自行安装。自行安装的软件一般情况下无法被别的用户使用。注意，由于硬件驱动也算
+是一种特殊的软件，这种软件需要和硬件直接交互，修改系统启动时载入的模块，因此
+用户**不能在系统上安装驱动**。
+
+?>包管理器的维护目录一般是 `/usr`，这是系统全局的静态目录，用户不具有写入权限，
+因此无法使用包管理器进行安装。多数包管理器**不支持**更改安装位置（如 `yum`）。
 

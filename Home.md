@@ -5,6 +5,9 @@
 - [Lecture 04](https://github.com/RyanBernX/par2018/wiki/Lecture04)：git 版本控制 + doxygen 文档生成
 - [Lecture 05](https://github.com/RyanBernX/par2018/wiki/Lecture05)：源码安装 mpich + 有限元小程序
 - [Lecture 06](https://github.com/RyanBernX/par2018/wiki/Lecture06)：集群基本概念和操作入门
+- Lecture 07：两位同学讲解各自的作业
+  - [Lecture 07-A](https://github.com/RyanBernX/par2018/wiki/Lecture07-A)：autoconf 入门。
+  - [Lecture 07-B](https://github.com/RyanBernX/par2018/wiki/Lecture07-B)：make 的进阶使用。
 
 ## 课程作业
 - [作业一](https://github.com/RyanBernX/par2018/wiki/作业一)

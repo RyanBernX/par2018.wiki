@@ -117,7 +117,7 @@ Process 1: "Got a 7"
 gdb 的时候可以指定 gdb 进入到哪个进程进行调试。下面我们演示**在程序运行时**
 使用 gdb 抓取程序。
 
-首先临时打开 gdb 抓取运行中程度的权限
+首先临时打开 gdb 抓取运行中程序的权限
 ```
 sudo su -
 echo "0" > /proc/sys/kernel/yama/ptrace_scope
@@ -168,7 +168,7 @@ ps -u <username> | grep 001
 1235
 ```
 
-在 gdb 中使用 attach 即可抓取这两个进程，注意，初期操作可以开启两个 gdb 实例
+在 gdb 中使用 attach 即可抓取这两个进程。注意，初期操作可以开启两个 gdb 实例
 来抓取不同进程，这对初学者是比较容易学的方式。
 ```
 (gdb) attach 1234

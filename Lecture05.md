@@ -166,12 +166,12 @@ opendx 是 **Open** **D**ata e**X**plorer 的缩写，由 IBM 开发。最新的
 
 使用 ubuntu 的包管理器可安装 opendx。
 ```
-sudo apt install opendx
+sudo apt install dx
 ```
 
 opendx 需要一些系统字体才能正确显示，如有需要可安装系统字体（不安装也不影响使用）
 ```
-sudo apt install xfont-*
+sudo apt install xfonts-*
 ```
 安装完系统字体后要重启 Xserver，或更省事的办法是重启系统。
 

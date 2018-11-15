@@ -25,7 +25,7 @@ mpi.h
 MPI_Init
 MPI_Comm_size
 MPI_Comm_rank
-MPI_Finalized
+MPI_Finalize
 ```
 
 `MPI_send` 和 `MPI_Recv` 方法使用了 MPI 的数据结构作为一种在更高层次指定消息结构的方法。举例来说，如果一个进程想要发送一个整数给另一个进程，它会指定 count 为 1，数据结构为 `MPI_INT`。其他的 MPI 数据结构以及它们在 C 语言里对应的结构如下：

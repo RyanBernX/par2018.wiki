@@ -9,6 +9,7 @@
   - [Lecture 07-A](https://github.com/RyanBernX/par2018/wiki/Lecture07-A)：autoconf 入门。
   - [Lecture 07-B](https://github.com/RyanBernX/par2018/wiki/Lecture07-B)：make 的进阶使用。
 - [Lecture 08](https://github.com/RyanBernX/par2018/wiki/Lecture08)：MPI 程序入门。
+- [Lecture 09](https://github.com/RyanBernX/par2018/wiki/Lecture09)：MPI 点对点通信。
 
 ## 课程作业
 - [作业一](https://github.com/RyanBernX/par2018/wiki/作业一)

@@ -56,11 +56,11 @@ typedef fftw_complex double[2]
 
 \[0\]元素存储实部，\[1\]元素存储虚部。但如果你在 `#include<fftw3.h>` 之前先
 `#include<complex.h>`，那么`fftw_complex` 的定义就是native complex type(c99)，
-这样你就可以进行一些常规的运算操作，例如：`x=y*(3+4*I)`,其中，x 与 y都是
-`fftw_complex`，I 是虚数单位。
+这样你就可以进行一些常规的运算操作，例如：`x=y*(3+4*I)`,其中，x 与 y 都是
+`fftw_complex`，`I` 是虚数单位。
 
 FFTW 使用 `fftw_malloc` 给输入输出数组分配内存，在最后使用 `fftw_free` 来释放
-内存。这里也可以使用 malloc 来分配内存，但最后必须使用 free 来释放，不能混用。
+内存。这里也可以使用 `malloc` 来分配内存，但最后必须使用 `free` 来释放，不能混用。
 这里推荐使用 `fftw_malloc`，这样传递给 FFTW 的数据在内存中是对齐的，保证了在一些
 处理器上可以进行 SIMD，在某些情况下可以起到加速作用。
 
@@ -88,7 +88,7 @@ plan 的过程中不会重写输入或输出数组。
 
 当计划创建完成后，我们调用 `fftw_execute` 执行 plan，最后释放资源。
 
-## 多维复数据的DFT
+### 多维复数据的DFT
 ```
 fftw_plan fftw_plan_dft_2d(int n0, int n1,
                            fftw_complex *in, fftw_complex *out,

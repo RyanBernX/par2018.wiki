@@ -11,7 +11,7 @@ Planner 会产生一个名为 plan 的数据结构来包含相关信息。第二
 来对输入数据做变换。
 
 ## 安装
-1. 下载 [fftw-3.3.8.tar.gz](www.fftw.org)
+1. 下载 [fftw-3.3.8.tar.gz](http://www.fftw.org)
 2. 解压 `tar zxvf fftw-3.3.8.tar.gz`
 3. `./configure`
 4. `make`

@@ -18,7 +18,7 @@ int MPI_Barrier(MPI_Comm comm);
 
 ## 广播
 ```
-int MPI_Bcase(void *buffer, int count, MPI_Datatype data_type, int root, MPI_Comm comm);
+int MPI_Bcast(void *buffer, int count, MPI_Datatype data_type, int root, MPI_Comm comm);
 ```
 根进程(root)将自己的数据发送给所有其他进程。对 root 进程来讲，`buffer` 存储
 要发送的数据，而对其他进程来将 `buffer` 是存储要接收的数据。

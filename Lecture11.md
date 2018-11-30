@@ -22,4 +22,95 @@ i 个分量的类型，用 `disp(i)` 表示第 i 个分量的位移，二者是�
 ```
 Typemap = {(type(0), disp(0)), (type(1), disp(1)), ..., (type(n-1), disp(n-1))}
 ```
-这是一个**类型图**。
+这是一个**类型图**。它表示 `type(0)` 的起始位置是 `disp(0)`，以此类推。注意
+这里的位移值可正可负。
+
+一个新类型的大小为构成其所有的类型 `type(i)` 的和。注意，因为有位移量的存在，
+整个新类型的跨度未必是这些类型的和，但是它实际占用的空间确实只有类型这么多，
+中间由位移量产生的空隙可以巧妙地存放别的数据。此外我们可以定义数据的上界和
+下界，数据下界的定义为所有位移量 `disp(i)` 的最小值，这个比较容易理解；数据的
+上界定义乘所有位移量最大值加上它对应的数据类型大小**再加上一个内存对齐修正量**。
+如下图所示 LB 和 UB 分别表示下界和上界。
+```
+      disp(0)     disp(1) alignment
+      v               v   v~~~
+LB  > xxxxxxxx--------yyyy.... < UB
+      ^~~~~~~~        ^~~~
+       type(0)        type(1)
+```
+内存对齐会使得数据读取有更好表现，因此会稍微浪费一点内存。这里注意到一个数据类型
+的上界和下界之差被定义为这个数据类型的**域(extent)**。
+## 创建 MPI 数据类型
+MPI 提供了一组函数，以 `MPI_Type_` 为前缀，用于构造用户的自定义数据类型。
+
+首先先看最容易理解的创建数据类型的函数
+```
+int MPI_Type_contiguous(int count, MPI_Datatype oldtype MPI_Datatype *newtype)
+```
+这个函数使用 count 个旧数据类型 oldtype 连续拼接成新数据类型 newtype。使用这个
+函数可以轻松地创建连续数组类的数据类型，特别是需要进行传递的数组大小不变化
+的时候。
+
+接下来再来看看稍微复杂点的函数
+```
+int MPI_Type_vector(int count, int blocklen, int stride, MPI_Datatype oldtype,
+                    MPI_Datatype *newtype)
+```
+上面提到的 `MPI_Type_contiguous` 只能创建连续的数据块，这是我们提到的抽象概念
+的一个特例。一个一般情况就是每个数据块之间有缝隙，这个时候需要用到的就是
+`MPI_Type_vector`，即创建向量类型的数据。它的定义为：新的类型 newtype 由
+count 个数据块组成，每个数据块由 blocklen 个 oldtype 数据连续存放，相邻数据块
+之间相隔 `stride x extent(oldtype)` 即 stride 个 oldtype 的域宽。
+
+使用图形表示可见下图（每一个 `X` 表示一个 oldtype，一个 `-` 的长度等于一个 `X`
+的域宽）
+```
+  XX----XX----XX
+
+  count = 3,
+  blocklen = 2,
+  stride = 4
+```
+需要注意的是，利用这种结构我们可以把多个这样的数据这样交错叠在一起从而构造出
+新的数据类型。
+```
+  XX----XX----XX
+    YY----YY----YY
+      ZZ----ZZ----ZZ
+```
+上图中展示了一种可能的堆叠情况，我们注意到第二个数据正好可以插入到第一个数据
+的缝隙中。一个直接的应用就是构造矩阵的转置(transpose)，见例子 `src/mpi-datatype/04.c`。
+
+我们注意到在构造数据类型的时候域宽可能会包含内存对齐，因此有时候我们更喜欢相邻
+两个数据块相差的大小直接用字节计算。这就要用该函数的一个变体
+```
+int MPI_Type_hvector(int count, int blocklen, MPI_Aint stride, MPI_Datatype oldtype,
+                     MPI_Datatype *newtype)
+```
+这个函数和 `MPI_Type_vector` 的不同在于它的 stride 类型发生了变化，而且计算
+间隔的方式改成了**字节数**，即 stride 的含义发生了改变。
+
+我们注意到 `MPI_Type_vector` 所构造的数据类型复杂了一些，但是依然不够广泛。例如
+它所构造的每个数据块的长度必须相同，而且每两个数据块之间的间隔也需要相同。实际
+上我们的应用中这些的值未必都一样。要构造数据块长度不同且每两个数据块之间间隔
+不同的数据类型需要用到 `MPI_Type_indexed`。
+```
+int MPI_Type_indexed(int count, int blocklens[], int indices[], MPI_Datatype oldtype,
+                     MPI_Datatype *newtype)
+```
+它是创建新数据类型 newtype，由 count 个数据块构成，第 i 个数据块的长度是
+`blocklens[i]` 个 oldtype，每个数据块的位移为 `indices[i] x extent(oldtype)` 字节。
+
+使用这个函数可以构造“上三角矩阵数据类型”。例如构造 5 x 5 上三角矩阵
+```
+int blocklens[] = {5, 4, 3, 2, 1};
+int indices[] = {0, 6, 12, 18, 24};
+MPI_Datatype triangular_mat;
+
+MPI_Type_indexed(5, blocklens, indices, MPI_DOUBLE, &triangular_mat);
+```
+
+同样的，如果以字节数指定位移，我们也可以使用其变体 `MPI_Type_hindexed`。我们
+略去这个函数的说明。
+
+

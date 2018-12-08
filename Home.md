@@ -11,7 +11,7 @@
 - [Lecture 08](https://github.com/RyanBernX/par2018/wiki/Lecture08)：MPI 程序入门。
 - [Lecture 09](https://github.com/RyanBernX/par2018/wiki/Lecture09)：MPI 点对点通信。
 - [Lecture 10](https://github.com/RyanBernX/par2018/wiki/Lecture10)：FFTW 使用初步。
-- [Lecture 11](https://github.com/RyanBernX/par2018/wiki/Lecture11)：MPI 数据类型（TODO）。
+- [Lecture 11](https://github.com/RyanBernX/par2018/wiki/Lecture11)：MPI 数据类型。
 - [Lecture 12](https://github.com/RyanBernX/par2018/wiki/Lecture12)：MPI 聚合通信（Collective）。
 - [Lecture 13](https://github.com/RyanBernX/par2018/wiki/Lecture13)：稀疏矩阵。
 

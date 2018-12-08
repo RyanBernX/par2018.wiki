@@ -179,9 +179,10 @@ int MPI_Op_free()
 ```
 所构造的算符的函数原型必须是
 ```
-void * (*)(void *
+void * (*)(void *invec, void *inoutvec, int *len, MPI_Datatype *datatype)
 ```
-
+其中 `invec` 和 `inoutvec` 指向参与运算的操作数，函数返回时的输出放在 `inoutvec`
+变量中。`len` 给出输出输出中的元素个数，`MPI_Datatype` 对应操作的数据类型。
 ### 前缀归约
 ```
 int MPI_Scan();

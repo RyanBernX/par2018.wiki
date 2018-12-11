@@ -13,7 +13,8 @@
 - [Lecture 10](https://github.com/RyanBernX/par2018/wiki/Lecture10)：FFTW 使用初步。
 - [Lecture 11](https://github.com/RyanBernX/par2018/wiki/Lecture11)：MPI 数据类型。
 - [Lecture 12](https://github.com/RyanBernX/par2018/wiki/Lecture12)：MPI 聚合通信（Collective）。
-- [Lecture 13](https://github.com/RyanBernX/par2018/wiki/Lecture13)：稀疏矩阵。
+- [Lecture 13](https://github.com/RyanBernX/par2018/wiki/Lecture13)：稀疏矩阵和相关数学库。(TBC)
+- [Lecture 14](https://github.com/RyanBernX/par2018/wiki/Lecture14)：BLAS/LAPACK 的使用。(TBC)
 
 ## 课程作业
 - [作业一](https://github.com/RyanBernX/par2018/wiki/作业一)

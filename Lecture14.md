@@ -271,8 +271,8 @@ LAPACK 函数命名规范沿用 BLAS，函数主要形式为 `XYYZZZ`。
 `qrf`(QR 分解)，`evd`(特征值分解，分治法)等。
 
 ### 例子
-- 线性方程组求解(Newton 迭代)。
-- 线性方程组求解(使用 Computational Routine)，ADMM 解 LASSO（TBA）。
-- 正交分解和特征值问题(Chebyshev Iteration)？
+- 线性方程组求解(使用 Computational Routine)，ADMM 解 LASSO。
+  ![admm](admm.jpg)
+- 正交分解和特征值问题(Chebyshev Iteration)。
 
 

@@ -15,6 +15,7 @@
 - [Lecture 12](https://github.com/RyanBernX/par2018/wiki/Lecture12)：MPI 聚合通信（Collective）。
 - [Lecture 13](https://github.com/RyanBernX/par2018/wiki/Lecture13)：稀疏矩阵和相关数学库。
 - [Lecture 14](https://github.com/RyanBernX/par2018/wiki/Lecture14)：BLAS/LAPACK 的使用。
+- [Lecture 15](https://github.com/RyanBernX/par2018/wiki/Lecture15)：MPI-IO，signal 和 POSIX thread 入门。
 
 ## 课程作业
 - [作业一](https://github.com/RyanBernX/par2018/wiki/作业一)

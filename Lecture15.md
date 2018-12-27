@@ -127,3 +127,18 @@ int pthread_join(pthread_t th, void **retval);
 - 回收一个已经被 join 过的线程属于未定义行为。
 - 当回收失败时，系统会产生僵尸线程(zombie thread)，这些进程没有实际作用但会
 消耗系统资源。当僵尸线程过多时系统将不能创建新线程。
+
+# External Data Representation (XDR)
+XDR 用来对输入输出的包装，使得数据本身具有可移植性。使用它需要和 rpc 相关的
+头文件。
+
+从文件指针创建：
+```
+void xdrstdio_create(XDR *xdrs, FILE *file, enum xdr_op op);
+```
+- `xdrs`：xdrs 对象。
+- `file`：C 语言的文件指针。
+- `xdr_op`：打开方式，有 `XDR_ENCODE`（输出），`XDR_DECODE`（输入）。
+
+使用完毕后使用 `xdr_destroy` 释放内存。
+

@@ -69,7 +69,7 @@ count 个数据块组成，每个数据块由 blocklen 个 oldtype 数据连续�
 
   count = 3,
   blocklen = 2,
-  stride = 4
+  stride = 6
 ```
 需要注意的是，利用这种结构我们可以把多个这样的数据这样交错叠在一起从而构造出
 新的数据类型。
